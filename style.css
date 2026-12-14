@@ -202,3 +202,96 @@ body {
   }
 
 }
+
+
+/* أزرار التحكم باللمس */
+
+#mobileControls {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  pointer-events: none;
+}
+
+/* عصا الحركة */
+
+#joystick {
+  position: absolute;
+  bottom: 35px;
+  left: 30px;
+
+  width: 125px;
+  height: 125px;
+
+  border: 2px solid #70eaff88;
+  border-radius: 50%;
+
+  background: #07182a99;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#joystickStick {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+  background: linear-gradient(135deg, #70eaff, #087da7);
+
+  box-shadow: 0 0 18px #00cfff88;
+}
+
+/* أزرار القفز والتفاعل */
+
+#actionButtons {
+  position: absolute;
+  bottom: 40px;
+  right: 25px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  pointer-events: auto;
+}
+
+#actionButtons button {
+  width: 68px;
+  height: 68px;
+
+  border: 2px solid #70eaff;
+  border-radius: 50%;
+
+  background: #07182acc;
+  color: white;
+
+  font-size: 25px;
+  font-weight: bold;
+
+  box-shadow: 0 0 15px #00cfff55;
+  touch-action: none;
+}
+
+#actionButtons button:active {
+  background: #087da7;
+  transform: scale(0.92);
+}
+
+/* الهواتف والآيباد */
+
+@media (max-width: 1024px) {
+  #mobileControls {
+    display: block;
+  }
+
+  #controls {
+    display: none !important;
+  }
+}
+
