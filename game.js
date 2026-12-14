@@ -1111,30 +1111,25 @@ setupTouchButton(interactButton, 'KeyE');
 // زر بدء المغامرة
 // =================================
 
+// =================================
+// زر بدء المغامرة
+// =================================
+
 const startButton = document.getElementById('startButton');
 
 startButton.addEventListener('click', function () {
 
   document.getElementById('startScreen').style.display = 'none';
+
   document.getElementById('gameUI').style.display = 'flex';
+
   document.getElementById('controls').style.display = 'none';
+
   document.getElementById('mobileControls').style.display = 'block';
 
   playing = true;
 
 });
-
-  document.getElementById('startScreen').style.display = 'none';
-
-  document.getElementById('gameUI').style.display = 'flex';
-
-  document.getElementById('controls').style.display = 'none';
-
-  document.getElementById('mobileControls').style.display = 'block';
-
-  playing = true;
-
-};
 
 // =================================
 // حركة اللاعب والكاميرا
