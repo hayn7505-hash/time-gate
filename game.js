@@ -378,8 +378,15 @@ function updatePlayer(delta) {
       direction.z
     );
 
-    legs[0].rotation.x = Math.sin(clock.elapsedTime * 10) * 0.5;
-    legs[1].rotation.x = -Math.sin(clock.elapsedTime * 10) * 0.5;
+    
+const walk = Math.sin(clock.elapsedTime * 10) * 0.55;
+
+legs[0].rotation.x = walk;
+legs[1].rotation.x = -walk;
+
+arms[0].rotation.x = -walk;
+arms[1].rotation.x = walk;
+
 
   } else {
 
