@@ -460,6 +460,34 @@ joystick.addEventListener('pointerup', resetJoystick);
 joystick.addEventListener('pointercancel', resetJoystick);
 
 // =================================
+// تفعيل أزرار القفز والتفاعل
+// =================================
+
+const jumpButton = document.getElementById('jumpButton');
+const interactButton = document.getElementById('interactButton');
+
+function holdKey(button, key) {
+
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    keys[key] = true;
+    button.setPointerCapture(event.pointerId);
+  });
+
+  function releaseKey(event) {
+    event.preventDefault();
+    keys[key] = false;
+  }
+
+  button.addEventListener('pointerup', releaseKey);
+  button.addEventListener('pointercancel', releaseKey);
+  button.addEventListener('lostpointercapture', releaseKey);
+}
+
+holdKey(jumpButton, 'Space');
+holdKey(interactButton, 'KeyE');
+
+// =================================
 // زر بدء المغامرة
 // =================================
 
