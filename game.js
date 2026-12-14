@@ -1111,9 +1111,9 @@ setupTouchButton(interactButton, 'KeyE');
 // زر بدء المغامرة
 // =================================
 
-const startButton = document.getElementById('startButton');
+const startButton = document.getElementById('startButton').onclick = function () {
 
-startButton.addEventListener('click', () => {
+  alert('تم تشغيل كود اللعبة');
 
   document.getElementById('startScreen').style.display = 'none';
 
@@ -1125,7 +1125,7 @@ startButton.addEventListener('click', () => {
 
   playing = true;
 
-});
+};
 
 // =================================
 // حركة اللاعب والكاميرا
