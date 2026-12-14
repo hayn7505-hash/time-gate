@@ -1115,8 +1115,6 @@ const startButton = document.getElementById('startButton');
 
 startButton.addEventListener('click', function () {
 
-  alert('تم تشغيل كود اللعبة');
-
   document.getElementById('startScreen').style.display = 'none';
   document.getElementById('gameUI').style.display = 'flex';
   document.getElementById('controls').style.display = 'none';
