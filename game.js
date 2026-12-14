@@ -1283,39 +1283,41 @@ camera.lookAt(
 );
 
 
-  // التفاعل مع البوابة
 
-  const distance = player.position.distanceTo(
-    portal.position
+  // التفاعل مع البوابة الزمنية
+
+  const activePortal =
+    currentEra === 'ancient' ? portal : futurePortal;
+
+  const distance = Math.hypot(
+    player.position.x - activePortal.position.x,
+    player.position.z - activePortal.position.z
   );
 
   const mission = document.getElementById('mission');
 
-  if (distance < 5 && !portalActivated) {
+  if (distance < 5) {
 
-    mission.textContent = 'اضغط E للتفاعل مع البوابة';
+    mission.textContent =
+      'اضغط E للانتقال عبر بوابة الزمن';
 
     if (keys['KeyE']) {
 
-      portalActivated = true;
+      keys['KeyE'] = false;
 
-      document.getElementById('eraName').textContent =
-        'تم اكتشاف البوابة الزمنية';
-
-      mission.textContent =
-        'لقد بدأت رحلتك عبر الزمن!';
-
-      portalRing.material.emissiveIntensity = 8;
+      changeEra();
 
     }
 
-  } else if (!portalActivated) {
+  } else {
 
-    mission.textContent = 'اكتشف البوابة الزمنية';
+    mission.textContent =
+      currentEra === 'ancient'
+        ? 'اكتشف البوابة الزمنية'
+        : 'ابحث عن بوابة العودة';
 
   }
 
-}
 
 // =================================
 // تشغيل اللعبة
