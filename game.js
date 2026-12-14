@@ -1111,10 +1111,6 @@ setupTouchButton(interactButton, 'KeyE');
 // زر بدء المغامرة
 // =================================
 
-// =================================
-// زر بدء المغامرة
-// =================================
-
 const startButton = document.getElementById('startButton');
 
 startButton.addEventListener('click', function () {
