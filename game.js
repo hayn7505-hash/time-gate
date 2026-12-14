@@ -241,6 +241,24 @@ const backpack = new THREE.Mesh(
 backpack.position.set(0, 1.65, -0.34);
 player.add(backpack);
 
+ // العباءة
+
+const capeMaterial = new THREE.MeshStandardMaterial({
+  color: 0x8b1727,
+  roughness: 0.9,
+  side: THREE.DoubleSide
+});
+
+const cape = new THREE.Mesh(
+  new THREE.BoxGeometry(0.85, 1.25, 0.08),
+  capeMaterial
+);
+
+cape.position.set(0, 1.45, -0.48);
+cape.rotation.x = -0.12;
+
+player.add(cape);
+
 // الذراعان والساقان
 const arms = [];
 const legs = [];
@@ -464,6 +482,11 @@ if (player.position.y <= 0) {
     45
   );
 
+// تمايل العباءة أثناء الحركة
+
+cape.rotation.x =
+  -0.12 + Math.sin(clock.elapsedTime * 5) * 0.08;
+  
   // الكاميرا تتبع اللاعب
 
   const cameraTarget = new THREE.Vector3(
