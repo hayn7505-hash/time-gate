@@ -96,7 +96,7 @@ const stars = new THREE.Points(
 scene.add(stars);
 
 // =================================
-// إنشاء أطلال المعبد
+// أطلال المعبد
 // =================================
 
 function createPillar(x, z, height = 5) {
@@ -120,12 +120,11 @@ createPillar(-8, -8, 7);
 createPillar(8, -8, 7);
 createPillar(-8, 8, 5);
 createPillar(8, 8, 6);
-
 createPillar(-14, -2, 4);
 createPillar(14, -2, 4);
 
 // =================================
-// إنشاء البوابة الزمنية
+// البوابة الزمنية
 // =================================
 
 const portal = new THREE.Group();
@@ -165,12 +164,10 @@ const portalCore = new THREE.Mesh(
 );
 
 portal.add(portalCore);
-
 scene.add(portal);
 
-
 // =================================
-// شخصية البطل المطورة
+// شخصية البطل
 // =================================
 
 const player = new THREE.Group();
@@ -194,54 +191,74 @@ const dark = new THREE.MeshStandardMaterial({
 });
 
 // الجسم
+
 const torso = new THREE.Mesh(
   new THREE.BoxGeometry(0.85, 1.15, 0.48),
   clothes
 );
+
 torso.position.y = 1.55;
 player.add(torso);
 
 // الرأس
+
 const head = new THREE.Mesh(
   new THREE.SphereGeometry(0.34, 32, 32),
   skin
 );
+
 head.position.y = 2.42;
 player.add(head);
 
 // الشعر
+
 const hair = new THREE.Mesh(
-  new THREE.SphereGeometry(0.35, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.48),
+  new THREE.SphereGeometry(
+    0.35,
+    24,
+    16,
+    0,
+    Math.PI * 2,
+    0,
+    Math.PI * 0.48
+  ),
   dark
 );
+
 hair.position.y = 2.55;
 player.add(hair);
 
 // الرقبة
+
 const neck = new THREE.Mesh(
   new THREE.CylinderGeometry(0.13, 0.15, 0.2, 16),
   skin
 );
+
 neck.position.y = 2.12;
 player.add(neck);
 
 // الحزام
+
 const belt = new THREE.Mesh(
   new THREE.BoxGeometry(0.9, 0.13, 0.52),
   leather
 );
+
 belt.position.y = 1.05;
 player.add(belt);
 
-// الحقيبة على الظهر
+// الحقيبة
+
 const backpack = new THREE.Mesh(
   new THREE.BoxGeometry(0.65, 0.8, 0.28),
   leather
 );
+
 backpack.position.set(0, 1.65, -0.34);
 player.add(backpack);
 
- // العباءة
+// العباءة
 
 const capeMaterial = new THREE.MeshStandardMaterial({
   color: 0x8b1727,
@@ -256,10 +273,10 @@ const cape = new THREE.Mesh(
 
 cape.position.set(0, 1.45, -0.48);
 cape.rotation.x = -0.12;
-
 player.add(cape);
 
 // الذراعان والساقان
+
 const arms = [];
 const legs = [];
 
@@ -268,13 +285,16 @@ for (let i = 0; i < 2; i++) {
   const side = i === 0 ? -1 : 1;
 
   // الذراع
+
   const arm = new THREE.Group();
+
   arm.position.set(side * 0.53, 1.92, 0);
 
   const upperArm = new THREE.Mesh(
     new THREE.CylinderGeometry(0.13, 0.16, 0.65, 12),
     clothes
   );
+
   upperArm.position.y = -0.3;
   arm.add(upperArm);
 
@@ -282,6 +302,7 @@ for (let i = 0; i < 2; i++) {
     new THREE.SphereGeometry(0.13, 16, 16),
     skin
   );
+
   hand.position.y = -0.68;
   arm.add(hand);
 
@@ -289,13 +310,16 @@ for (let i = 0; i < 2; i++) {
   arms.push(arm);
 
   // الساق
+
   const leg = new THREE.Group();
+
   leg.position.set(side * 0.23, 0.95, 0);
 
   const trousers = new THREE.Mesh(
     new THREE.BoxGeometry(0.34, 0.72, 0.38),
     dark
   );
+
   trousers.position.y = -0.3;
   leg.add(trousers);
 
@@ -303,6 +327,7 @@ for (let i = 0; i < 2; i++) {
     new THREE.BoxGeometry(0.38, 0.22, 0.55),
     leather
   );
+
   boot.position.set(0, -0.68, 0.07);
   leg.add(boot);
 
@@ -313,6 +338,18 @@ for (let i = 0; i < 2; i++) {
 player.position.set(0, 0, 5);
 scene.add(player);
 
+// =================================
+// هالة الضوء حول البطل
+// =================================
+
+const heroLight = new THREE.PointLight(
+  0x48bfff,
+  1.5,
+  7
+);
+
+heroLight.position.set(0, 2.5, 0.5);
+player.add(heroLight);
 
 // =================================
 // التحكم
@@ -326,11 +363,13 @@ let onGround = true;
 let portalActivated = false;
 
 window.addEventListener('keydown', (event) => {
+
   keys[event.code] = true;
 
   if (event.code === 'Space') {
     event.preventDefault();
   }
+
 });
 
 window.addEventListener('keyup', (event) => {
@@ -382,15 +421,10 @@ function updatePlayer(delta) {
     direction.x += 1;
   }
 
+  // المشي
+
   if (direction.length() > 0) {
 
-    // حركة جسم البطل أثناء المشي
-
-const walk = Math.sin(clock.elapsedTime * 10);
-
-torso.position.y = 1.55 + Math.abs(walk) * 0.06;
-head.position.y = 2.42 + Math.abs(walk) * 0.06;
-    
     direction.normalize();
 
     player.position.addScaledVector(
@@ -403,70 +437,75 @@ head.position.y = 2.42 + Math.abs(walk) * 0.06;
       direction.z
     );
 
-    
-const walk = Math.sin(clock.elapsedTime * 10) * 0.55;
+    // حركة الأطراف والجسم
 
-legs[0].rotation.x = walk;
-legs[1].rotation.x = -walk;
+    const walk = Math.sin(clock.elapsedTime * 10);
 
-arms[0].rotation.x = -walk;
-arms[1].rotation.x = walk;
+    const movement = walk * 0.55;
 
+    torso.position.y = 1.55 + Math.abs(walk) * 0.06;
+    head.position.y = 2.42 + Math.abs(walk) * 0.06;
+
+    legs[0].rotation.x = movement;
+    legs[1].rotation.x = -movement;
+
+    arms[0].rotation.x = -movement;
+    arms[1].rotation.x = movement;
 
   } else {
-torso.position.y = 1.55;
-head.position.y = 2.42;
-    legs.forEach(leg => {
-  leg.rotation.x = 0;
-});
 
-arms.forEach(arm => {
-  arm.rotation.x = 0;
-});
+    torso.position.y = 1.55;
+    head.position.y = 2.42;
+
+    legs.forEach(leg => {
+      leg.rotation.x = 0;
+    });
+
+    arms.forEach(arm => {
+      arm.rotation.x = 0;
+    });
 
   }
 
   // القفز
 
-  
-if (keys['Space'] && onGround) {
+  if (keys['Space'] && onGround) {
 
-  velocityY = 9;
-  onGround = false;
+    velocityY = 9;
+    onGround = false;
 
-}
+  }
 
-// ميل الجسم أثناء القفز والهبوط
+  if (!onGround) {
 
-if (!onGround) {
+    torso.rotation.x = -0.12;
 
-  torso.rotation.x = -0.12;
-  arms[0].rotation.x = -0.8;
-  arms[1].rotation.x = -0.8;
+    arms[0].rotation.x = -0.8;
+    arms[1].rotation.x = -0.8;
 
-} else {
+  } else {
 
-  torso.rotation.x = 0;
-}
+    torso.rotation.x = 0;
 
+  }
 
   velocityY -= 20 * delta;
   player.position.y += velocityY * delta;
 
-  
-if (player.position.y <= 0) {
+  // الهبوط
 
-  player.position.y = 0;
-  velocityY = 0;
-  onGround = true;
+  if (player.position.y <= 0) {
 
-  torso.rotation.x = 0;
+    player.position.y = 0;
+    velocityY = 0;
+    onGround = true;
 
-  arms[0].rotation.x = 0;
-  arms[1].rotation.x = 0;
+    torso.rotation.x = 0;
 
-}
+    arms[0].rotation.x = 0;
+    arms[1].rotation.x = 0;
 
+  }
 
   // حدود العالم
 
@@ -482,11 +521,16 @@ if (player.position.y <= 0) {
     45
   );
 
-// تمايل العباءة أثناء الحركة
+  // حركة العباءة
 
-cape.rotation.x =
-  -0.12 + Math.sin(clock.elapsedTime * 5) * 0.08;
-  
+  cape.rotation.x =
+    -0.12 + Math.sin(clock.elapsedTime * 5) * 0.08;
+
+  // نبض ضوء البطل
+
+  heroLight.intensity =
+    1.2 + Math.sin(clock.elapsedTime * 2) * 0.35;
+
   // الكاميرا تتبع اللاعب
 
   const cameraTarget = new THREE.Vector3(
@@ -503,7 +547,7 @@ cape.rotation.x =
     player.position.z
   );
 
-  // الاقتراب من البوابة
+  // التفاعل مع البوابة
 
   const distance = player.position.distanceTo(
     portal.position
