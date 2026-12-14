@@ -1,0 +1,441 @@
+
+import * as THREE from 'three';
+
+// =================================
+// إعداد عالم اللعبة
+// =================================
+
+const container = document.getElementById('gameContainer');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x081322);
+scene.fog = new THREE.Fog(0x081322, 15, 100);
+
+const camera = new THREE.PerspectiveCamera(
+  70,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  500
+);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
+});
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+
+container.appendChild(renderer.domElement);
+
+// =================================
+// الإضاءة
+// =================================
+
+const ambientLight = new THREE.HemisphereLight(
+  0x9bcfff,
+  0x252015,
+  2
+);
+
+scene.add(ambientLight);
+
+const moonLight = new THREE.DirectionalLight(
+  0xffffff,
+  2
+);
+
+moonLight.position.set(10, 20, 10);
+moonLight.castShadow = true;
+scene.add(moonLight);
+
+// =================================
+// الأرض
+// =================================
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(200, 200),
+  new THREE.MeshStandardMaterial({
+    color: 0x343b39,
+    roughness: 1
+  })
+);
+
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// =================================
+// النجوم
+// =================================
+
+const starGeometry = new THREE.BufferGeometry();
+const starPositions = [];
+
+for (let i = 0; i < 700; i++) {
+  starPositions.push(
+    (Math.random() - 0.5) * 200,
+    Math.random() * 70 + 10,
+    (Math.random() - 0.5) * 200
+  );
+}
+
+starGeometry.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(starPositions, 3)
+);
+
+const stars = new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.35
+  })
+);
+
+scene.add(stars);
+
+// =================================
+// إنشاء أطلال المعبد
+// =================================
+
+function createPillar(x, z, height = 5) {
+
+  const pillar = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, height, 1.5),
+    new THREE.MeshStandardMaterial({
+      color: 0x77766b,
+      roughness: 0.9
+    })
+  );
+
+  pillar.position.set(x, height / 2, z);
+  pillar.castShadow = true;
+  pillar.receiveShadow = true;
+
+  scene.add(pillar);
+}
+
+createPillar(-8, -8, 7);
+createPillar(8, -8, 7);
+createPillar(-8, 8, 5);
+createPillar(8, 8, 6);
+
+createPillar(-14, -2, 4);
+createPillar(14, -2, 4);
+
+// =================================
+// إنشاء البوابة الزمنية
+// =================================
+
+const portal = new THREE.Group();
+
+portal.position.set(0, 3.5, -12);
+
+const portalRing = new THREE.Mesh(
+  new THREE.TorusGeometry(3, 0.25, 20, 100),
+  new THREE.MeshStandardMaterial({
+    color: 0x36dfff,
+    emissive: 0x00aaff,
+    emissiveIntensity: 3
+  })
+);
+
+portal.add(portalRing);
+
+const innerRing = new THREE.Mesh(
+  new THREE.TorusGeometry(2.5, 0.08, 16, 100),
+  new THREE.MeshStandardMaterial({
+    color: 0x9cfaff,
+    emissive: 0x00ddff,
+    emissiveIntensity: 4
+  })
+);
+
+portal.add(innerRing);
+
+const portalCore = new THREE.Mesh(
+  new THREE.CircleGeometry(2.7, 64),
+  new THREE.MeshBasicMaterial({
+    color: 0x124b89,
+    transparent: true,
+    opacity: 0.65,
+    side: THREE.DoubleSide
+  })
+);
+
+portal.add(portalCore);
+
+scene.add(portal);
+
+// =================================
+// شخصية اللاعب
+// =================================
+
+const player = new THREE.Group();
+
+const bodyMaterial = new THREE.MeshStandardMaterial({
+  color: 0x182e50,
+  roughness: 0.7
+});
+
+const skinMaterial = new THREE.MeshStandardMaterial({
+  color: 0xd7a77c
+});
+
+const body = new THREE.Mesh(
+  new THREE.BoxGeometry(0.9, 1.4, 0.55),
+  bodyMaterial
+);
+
+body.position.y = 1.4;
+player.add(body);
+
+const head = new THREE.Mesh(
+  new THREE.SphereGeometry(0.38, 24, 24),
+  skinMaterial
+);
+
+head.position.y = 2.35;
+player.add(head);
+
+const legs = [];
+
+for (let i = 0; i < 2; i++) {
+
+  const leg = new THREE.Mesh(
+    new THREE.BoxGeometry(0.3, 0.9, 0.35),
+    new THREE.MeshStandardMaterial({
+      color: 0x111820
+    })
+  );
+
+  leg.position.set(i === 0 ? -0.25 : 0.25, 0.45, 0);
+
+  player.add(leg);
+  legs.push(leg);
+}
+
+player.position.set(0, 0, 5);
+scene.add(player);
+
+// =================================
+// التحكم
+// =================================
+
+const keys = {};
+
+let playing = false;
+let velocityY = 0;
+let onGround = true;
+let portalActivated = false;
+
+window.addEventListener('keydown', (event) => {
+  keys[event.code] = true;
+
+  if (event.code === 'Space') {
+    event.preventDefault();
+  }
+});
+
+window.addEventListener('keyup', (event) => {
+  keys[event.code] = false;
+});
+
+// =================================
+// زر بدء المغامرة
+// =================================
+
+document.getElementById('startButton').addEventListener('click', () => {
+
+  document.getElementById('startScreen').style.display = 'none';
+
+  document.getElementById('gameUI').style.display = 'flex';
+
+  document.getElementById('controls').style.display = 'flex';
+
+  playing = true;
+
+});
+
+// =================================
+// حركة اللاعب والكاميرا
+// =================================
+
+const clock = new THREE.Clock();
+
+function updatePlayer(delta) {
+
+  if (!playing) return;
+
+  const speed = 7;
+  const direction = new THREE.Vector3();
+
+  if (keys['KeyW'] || keys['ArrowUp']) {
+    direction.z -= 1;
+  }
+
+  if (keys['KeyS'] || keys['ArrowDown']) {
+    direction.z += 1;
+  }
+
+  if (keys['KeyA'] || keys['ArrowLeft']) {
+    direction.x -= 1;
+  }
+
+  if (keys['KeyD'] || keys['ArrowRight']) {
+    direction.x += 1;
+  }
+
+  if (direction.length() > 0) {
+
+    direction.normalize();
+
+    player.position.addScaledVector(
+      direction,
+      speed * delta
+    );
+
+    player.rotation.y = Math.atan2(
+      direction.x,
+      direction.z
+    );
+
+    legs[0].rotation.x = Math.sin(clock.elapsedTime * 10) * 0.5;
+    legs[1].rotation.x = -Math.sin(clock.elapsedTime * 10) * 0.5;
+
+  } else {
+
+    legs.forEach(leg => {
+      leg.rotation.x = 0;
+    });
+
+  }
+
+  // القفز
+
+  if (keys['Space'] && onGround) {
+
+    velocityY = 8;
+    onGround = false;
+
+  }
+
+  velocityY -= 20 * delta;
+  player.position.y += velocityY * delta;
+
+  if (player.position.y <= 0) {
+
+    player.position.y = 0;
+    velocityY = 0;
+    onGround = true;
+
+  }
+
+  // حدود العالم
+
+  player.position.x = THREE.MathUtils.clamp(
+    player.position.x,
+    -45,
+    45
+  );
+
+  player.position.z = THREE.MathUtils.clamp(
+    player.position.z,
+    -45,
+    45
+  );
+
+  // الكاميرا تتبع اللاعب
+
+  const cameraTarget = new THREE.Vector3(
+    player.position.x,
+    player.position.y + 4,
+    player.position.z + 9
+  );
+
+  camera.position.lerp(cameraTarget, 5 * delta);
+
+  camera.lookAt(
+    player.position.x,
+    player.position.y + 1.2,
+    player.position.z
+  );
+
+  // الاقتراب من البوابة
+
+  const distance = player.position.distanceTo(
+    portal.position
+  );
+
+  const mission = document.getElementById('mission');
+
+  if (distance < 5 && !portalActivated) {
+
+    mission.textContent = 'اضغط E للتفاعل مع البوابة';
+
+    if (keys['KeyE']) {
+
+      portalActivated = true;
+
+      document.getElementById('eraName').textContent =
+        'تم اكتشاف البوابة الزمنية';
+
+      mission.textContent =
+        'لقد بدأت رحلتك عبر الزمن!';
+
+      portalRing.material.emissiveIntensity = 8;
+
+    }
+
+  } else if (!portalActivated) {
+
+    mission.textContent = 'اكتشف البوابة الزمنية';
+
+  }
+
+}
+
+// =================================
+// تشغيل اللعبة
+// =================================
+
+function animate() {
+
+  requestAnimationFrame(animate);
+
+  const delta = Math.min(clock.getDelta(), 0.05);
+
+  // دوران البوابة
+
+  portalRing.rotation.z += delta * 0.5;
+  innerRing.rotation.z -= delta * 0.8;
+
+  portalCore.rotation.z += delta * 0.15;
+
+  // تحديث اللاعب
+
+  updatePlayer(delta);
+
+  renderer.render(scene, camera);
+
+}
+
+animate();
+
+// =================================
+// تغيير حجم الشاشة
+// =================================
+
+window.addEventListener('resize', () => {
+
+  camera.aspect = window.innerWidth / window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+
+});
