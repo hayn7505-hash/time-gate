@@ -466,26 +466,36 @@ joystick.addEventListener('pointercancel', resetJoystick);
 const jumpButton = document.getElementById('jumpButton');
 const interactButton = document.getElementById('interactButton');
 
-function holdKey(button, key) {
+
+function setupTouchButton(button, key) {
+
+  if (!button) {
+    console.error('زر غير موجود:', key);
+    return;
+  }
 
   button.addEventListener('pointerdown', (event) => {
     event.preventDefault();
     keys[key] = true;
-    button.setPointerCapture(event.pointerId);
   });
 
-  function releaseKey(event) {
+  button.addEventListener('pointerup', (event) => {
     event.preventDefault();
     keys[key] = false;
-  }
+  });
 
-  button.addEventListener('pointerup', releaseKey);
-  button.addEventListener('pointercancel', releaseKey);
-  button.addEventListener('lostpointercapture', releaseKey);
+  button.addEventListener('pointerleave', () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener('pointercancel', () => {
+    keys[key] = false;
+  });
 }
 
-holdKey(jumpButton, 'Space');
-holdKey(interactButton, 'KeyE');
+setupTouchButton(jumpButton, 'Space');
+setupTouchButton(interactButton, 'KeyE');
+
 
 // =================================
 // زر بدء المغامرة
