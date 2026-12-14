@@ -1631,7 +1631,9 @@ function updateEffects(delta) {
 
   portalCore.rotation.z += delta * 0.15;
 
+  if (portalParticles) {
   portalParticles.rotation.z += delta * 0.3;
+}
 
   portalLight.intensity =
     4.5 + Math.sin(time * 3) * 1.2;
