@@ -706,6 +706,192 @@ for (let i = 0; i < 2; i++) {
 player.position.set(0, 0, 5);
 scene.add(player);
 
+
+// ============================================
+// العالم الثاني: عصر المستقبل
+// ============================================
+
+const futureWorld = new THREE.Group();
+scene.add(futureWorld);
+
+// أرضية العالم المستقبلي
+
+const futureGround = new THREE.Mesh(
+  new THREE.PlaneGeometry(200, 200),
+  new THREE.MeshStandardMaterial({
+    color: 0x101d35,
+    roughness: 0.35,
+    metalness: 0.65
+  })
+);
+
+futureGround.rotation.x = -Math.PI / 2;
+futureGround.position.set(120, 0, 0);
+futureGround.receiveShadow = true;
+futureWorld.add(futureGround);
+
+// منصة مركزية
+
+const futurePlatform = new THREE.Mesh(
+  new THREE.CylinderGeometry(9, 10, 0.6, 12),
+  new THREE.MeshStandardMaterial({
+    color: 0x263b58,
+    metalness: 0.8,
+    roughness: 0.3
+  })
+);
+
+futurePlatform.position.set(120, 0.25, 0);
+futurePlatform.receiveShadow = true;
+futureWorld.add(futurePlatform);
+
+// خطوط ضوئية على المنصة
+
+for (let i = 0; i < 8; i++) {
+
+  const angle = (i / 8) * Math.PI * 2;
+
+  const line = new THREE.Mesh(
+    new THREE.BoxGeometry(0.15, 0.08, 8),
+    new THREE.MeshBasicMaterial({
+      color: 0x16cfff
+    })
+  );
+
+  line.position.set(
+    120 + Math.cos(angle) * 4,
+    0.62,
+    Math.sin(angle) * 4
+  );
+
+  line.rotation.y = -angle;
+  futureWorld.add(line);
+}
+
+// أبراج المستقبل
+
+function createFutureTower(x, z, height) {
+
+  const tower = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(2, height, 2),
+    new THREE.MeshStandardMaterial({
+      color: 0x263b55,
+      metalness: 0.8,
+      roughness: 0.25
+    })
+  );
+
+  body.position.y = height / 2;
+  tower.add(body);
+
+  const lightStrip = new THREE.Mesh(
+    new THREE.BoxGeometry(2.08, 0.16, 2.08),
+    new THREE.MeshBasicMaterial({
+      color: 0x00cfff
+    })
+  );
+
+  lightStrip.position.y = height * 0.7;
+  tower.add(lightStrip);
+
+  const towerLight = new THREE.PointLight(
+    0x00aaff,
+    2,
+    12
+  );
+
+  towerLight.position.y = height * 0.7;
+  tower.add(towerLight);
+
+  tower.position.set(x, 0, z);
+  futureWorld.add(tower);
+}
+
+createFutureTower(108, -10, 9);
+createFutureTower(132, -10, 12);
+createFutureTower(108, 10, 7);
+createFutureTower(132, 10, 10);
+createFutureTower(120, -22, 15);
+
+// أعمدة تقنية مضيئة
+
+for (let i = 0; i < 12; i++) {
+
+  const angle = (i / 12) * Math.PI * 2;
+
+  const x = 120 + Math.cos(angle) * 16;
+  const z = Math.sin(angle) * 16;
+
+  const pillar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.3, 0.5, 5, 8),
+    new THREE.MeshStandardMaterial({
+      color: 0x29496a,
+      emissive: 0x0066bb,
+      emissiveIntensity: 1.5,
+      metalness: 0.7
+    })
+  );
+
+  pillar.position.set(x, 2.5, z);
+  futureWorld.add(pillar);
+
+  const light = new THREE.PointLight(
+    0x168cff,
+    1.2,
+    8
+  );
+
+  light.position.set(x, 3, z);
+  futureWorld.add(light);
+}
+
+// بوابة العودة من المستقبل
+
+const futurePortal = new THREE.Group();
+
+futurePortal.position.set(120, 3.5, -12);
+
+const futurePortalRing = new THREE.Mesh(
+  new THREE.TorusGeometry(3, 0.25, 20, 100),
+  new THREE.MeshStandardMaterial({
+    color: 0x00eaff,
+    emissive: 0x0088ff,
+    emissiveIntensity: 4,
+    metalness: 0.5
+  })
+);
+
+futurePortal.add(futurePortalRing);
+
+const futurePortalCore = new THREE.Mesh(
+  new THREE.CircleGeometry(2.7, 64),
+  new THREE.MeshBasicMaterial({
+    color: 0x123b75,
+    transparent: true,
+    opacity: 0.8,
+    side: THREE.DoubleSide
+  })
+);
+
+futurePortal.add(futurePortalCore);
+
+futureWorld.add(futurePortal);
+
+// إضاءة العالم المستقبلي
+
+const futureLight = new THREE.PointLight(
+  0x168cff,
+  4,
+  35
+);
+
+futureLight.position.set(120, 8, 0);
+futureWorld.add(futureLight);
+
+console.log('Future world created');
+
 // =================================
 // هالة الضوء حول البطل
 // =================================
