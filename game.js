@@ -392,6 +392,74 @@ window.addEventListener('keyup', (event) => {
 });
 
 // =================================
+// عصا التحكم باللمس
+// =================================
+
+const joystick = document.getElementById('joystick');
+const joystickStick = document.getElementById('joystickStick');
+
+let joystickPointer = null;
+
+function moveJoystick(event) {
+
+  const rect = joystick.getBoundingClientRect();
+
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+
+  let dx = event.clientX - rect.left - centerX;
+  let dy = event.clientY - rect.top - centerY;
+
+  const maxDistance = 36;
+
+  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  if (distance > maxDistance) {
+    dx = dx / distance * maxDistance;
+    dy = dy / distance * maxDistance;
+  }
+
+  touchX = dx / maxDistance;
+  touchY = dy / maxDistance;
+
+  joystickStick.style.left = `${centerX + dx}px`;
+  joystickStick.style.top = `${centerY + dy}px`;
+}
+
+function resetJoystick() {
+
+  touchX = 0;
+  touchY = 0;
+  joystickPointer = null;
+
+  joystickStick.style.left = '50%';
+  joystickStick.style.top = '50%';
+}
+
+joystick.addEventListener('pointerdown', (event) => {
+
+  event.preventDefault();
+
+  joystickPointer = event.pointerId;
+
+  joystick.setPointerCapture(event.pointerId);
+
+  moveJoystick(event);
+
+});
+
+joystick.addEventListener('pointermove', (event) => {
+
+  if (event.pointerId !== joystickPointer) return;
+
+  moveJoystick(event);
+
+});
+
+joystick.addEventListener('pointerup', resetJoystick);
+joystick.addEventListener('pointercancel', resetJoystick);
+
+// =================================
 // زر بدء المغامرة
 // =================================
 
