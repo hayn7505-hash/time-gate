@@ -1111,13 +1111,17 @@ setupTouchButton(interactButton, 'KeyE');
 // زر بدء المغامرة
 // =================================
 
-document.getElementById('startButton').addEventListener('click', () => {
+const startButton = document.getElementById('startButton');
+
+startButton.addEventListener('click', () => {
 
   document.getElementById('startScreen').style.display = 'none';
 
   document.getElementById('gameUI').style.display = 'flex';
 
-  document.getElementById('controls').style.display = 'flex';
+  document.getElementById('controls').style.display = 'none';
+
+  document.getElementById('mobileControls').style.display = 'block';
 
   playing = true;
 
