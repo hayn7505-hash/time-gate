@@ -1073,6 +1073,40 @@ function animate() {
 
   const delta = Math.min(clock.getDelta(), 0.05);
 
+  // حركة ألسنة النار
+
+torches.forEach(torch => {
+
+  const t = clock.elapsedTime + torch.offset;
+
+  torch.flame.scale.y = 0.9 + Math.sin(t * 8) * 0.15;
+  torch.flame.rotation.y += delta * 1.5;
+
+  torch.innerFlame.scale.setScalar(
+    0.9 + Math.sin(t * 10) * 0.15
+  );
+
+  torch.fireLight.intensity =
+    2.2 + Math.sin(t * 12) * 0.6;
+
+});
+
+// حركة البلورات
+
+crystals.forEach(item => {
+
+  const t = clock.elapsedTime + item.offset;
+
+  item.crystal.position.y =
+    item.baseY + Math.sin(t * 2) * 0.2;
+
+  item.crystal.rotation.y += delta;
+
+  item.light.intensity =
+    1.5 + Math.sin(t * 3) * 0.5;
+
+});
+  
   // دوران البوابة
 
   portalRing.rotation.z += delta * 0.5;
