@@ -1246,7 +1246,7 @@ direction.z += touchY;
   player.position.x = THREE.MathUtils.clamp(
     player.position.x,
     -45,
-    45
+    165
   );
 
   player.position.z = THREE.MathUtils.clamp(
