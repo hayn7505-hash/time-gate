@@ -7,6 +7,18 @@ import * as THREE from 'three';
 
 const container = document.getElementById('gameContainer');
 
+window.onerror = function(message, source, lineno, colno) {
+  alert(
+    'خطأ في اللعبة:\n' +
+    message +
+    '\nالسطر: ' + lineno
+  );
+};
+
+window.onunhandledrejection = function(event) {
+  alert('خطأ في تحميل اللعبة:\n' + event.reason);
+};
+
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x081322);
 scene.fog = new THREE.Fog(0x081322, 15, 100);
