@@ -168,49 +168,125 @@ portal.add(portalCore);
 
 scene.add(portal);
 
+
 // =================================
-// شخصية اللاعب
+// شخصية البطل المطورة
 // =================================
 
 const player = new THREE.Group();
 
-const bodyMaterial = new THREE.MeshStandardMaterial({
-  color: 0x182e50,
-  roughness: 0.7
+const clothes = new THREE.MeshStandardMaterial({
+  color: 0x263d59,
+  roughness: 0.8
 });
 
-const skinMaterial = new THREE.MeshStandardMaterial({
-  color: 0xd7a77c
+const leather = new THREE.MeshStandardMaterial({
+  color: 0x69432b,
+  roughness: 0.9
 });
 
-const body = new THREE.Mesh(
-  new THREE.BoxGeometry(0.9, 1.4, 0.55),
-  bodyMaterial
+const skin = new THREE.MeshStandardMaterial({
+  color: 0xc98e68
+});
+
+const dark = new THREE.MeshStandardMaterial({
+  color: 0x17202b
+});
+
+// الجسم
+const torso = new THREE.Mesh(
+  new THREE.BoxGeometry(0.85, 1.15, 0.48),
+  clothes
 );
+torso.position.y = 1.55;
+player.add(torso);
 
-body.position.y = 1.4;
-player.add(body);
-
+// الرأس
 const head = new THREE.Mesh(
-  new THREE.SphereGeometry(0.38, 24, 24),
-  skinMaterial
+  new THREE.SphereGeometry(0.34, 32, 32),
+  skin
 );
-
-head.position.y = 2.35;
+head.position.y = 2.42;
 player.add(head);
 
+// الشعر
+const hair = new THREE.Mesh(
+  new THREE.SphereGeometry(0.35, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.48),
+  dark
+);
+hair.position.y = 2.55;
+player.add(hair);
+
+// الرقبة
+const neck = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.13, 0.15, 0.2, 16),
+  skin
+);
+neck.position.y = 2.12;
+player.add(neck);
+
+// الحزام
+const belt = new THREE.Mesh(
+  new THREE.BoxGeometry(0.9, 0.13, 0.52),
+  leather
+);
+belt.position.y = 1.05;
+player.add(belt);
+
+// الحقيبة على الظهر
+const backpack = new THREE.Mesh(
+  new THREE.BoxGeometry(0.65, 0.8, 0.28),
+  leather
+);
+backpack.position.set(0, 1.65, -0.34);
+player.add(backpack);
+
+// الذراعان والساقان
+const arms = [];
 const legs = [];
 
 for (let i = 0; i < 2; i++) {
 
-  const leg = new THREE.Mesh(
-    new THREE.BoxGeometry(0.3, 0.9, 0.35),
-    new THREE.MeshStandardMaterial({
-      color: 0x111820
-    })
-  );
+  const side = i === 0 ? -1 : 1;
 
-  leg.position.set(i === 0 ? -0.25 : 0.25, 0.45, 0);
+  // الذراع
+  const arm = new THREE.Group();
+  arm.position.set(side * 0.53, 1.92, 0);
+
+  const upperArm = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.13, 0.16, 0.65, 12),
+    clothes
+  );
+  upperArm.position.y = -0.3;
+  arm.add(upperArm);
+
+  const hand = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 16, 16),
+    skin
+  );
+  hand.position.y = -0.68;
+  arm.add(hand);
+
+  player.add(arm);
+  arms.push(arm);
+
+  // الساق
+  const leg = new THREE.Group();
+  leg.position.set(side * 0.23, 0.95, 0);
+
+  const trousers = new THREE.Mesh(
+    new THREE.BoxGeometry(0.34, 0.72, 0.38),
+    dark
+  );
+  trousers.position.y = -0.3;
+  leg.add(trousers);
+
+  const boot = new THREE.Mesh(
+    new THREE.BoxGeometry(0.38, 0.22, 0.55),
+    leather
+  );
+  boot.position.set(0, -0.68, 0.07);
+  leg.add(boot);
 
   player.add(leg);
   legs.push(leg);
@@ -218,6 +294,7 @@ for (let i = 0; i < 2; i++) {
 
 player.position.set(0, 0, 5);
 scene.add(player);
+
 
 // =================================
 // التحكم
