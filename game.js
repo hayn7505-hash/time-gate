@@ -656,6 +656,31 @@ const portalCore = new THREE.Mesh(
 
 portal.add(portalCore);
 
+// جسيمات البوابة القديمة
+const portalParticles = new THREE.Group();
+
+for (let i = 0; i < 80; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 1.2 + Math.random() * 1.3;
+
+  const particle = new THREE.Mesh(
+    new THREE.SphereGeometry(0.035, 8, 8),
+    new THREE.MeshBasicMaterial({
+      color: 0x48e5ff
+    })
+  );
+
+  particle.position.set(
+    Math.cos(angle) * radius,
+    Math.sin(angle) * radius,
+    0.1
+  );
+
+  portalParticles.add(particle);
+}
+
+portal.add(portalParticles);
+
 // ضوء البوابة
 
 const portalLight = new THREE.PointLight(
@@ -1631,7 +1656,6 @@ function updateEffects(delta) {
 
   portalCore.rotation.z += delta * 0.15;
 
-  if (portalParticles) {
   portalParticles.rotation.z += delta * 0.3;
 }
 
