@@ -77,6 +77,362 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
+
+// ============================================
+// عالم المعبد القديم - التفاصيل الكاملة
+// ============================================
+
+// مواد الأحجار
+
+const stoneMaterials = [
+  new THREE.MeshStandardMaterial({
+    color: 0x68675e,
+    roughness: 1
+  }),
+  new THREE.MeshStandardMaterial({
+    color: 0x858174,
+    roughness: 1
+  }),
+  new THREE.MeshStandardMaterial({
+    color: 0x494b49,
+    roughness: 1
+  })
+];
+
+// إنشاء حجر أرضي
+
+function createFloorStone(x, z, width, depth) {
+
+  const material = stoneMaterials[
+    Math.floor(Math.random() * stoneMaterials.length)
+  ];
+
+  const stone = new THREE.Mesh(
+    new THREE.BoxGeometry(width, 0.18, depth),
+    material
+  );
+
+  stone.position.set(x, 0.05, z);
+  stone.rotation.y = Math.random() * 0.08;
+  stone.receiveShadow = true;
+
+  scene.add(stone);
+}
+
+// ممر حجري أمام البطل
+
+for (let z = 12; z >= -23; z -= 2.2) {
+
+  for (let x = -3; x <= 3; x += 2) {
+
+    createFloorStone(
+      x,
+      z,
+      1.9,
+      2
+    );
+
+  }
+
+}
+
+// إنشاء أنقاض حجرية
+
+function createRubble(x, z, scale = 1) {
+
+  const geometry = new THREE.DodecahedronGeometry(
+    0.7 * scale,
+    0
+  );
+
+  const material = stoneMaterials[
+    Math.floor(Math.random() * stoneMaterials.length)
+  ];
+
+  const rock = new THREE.Mesh(geometry, material);
+
+  rock.position.set(
+    x,
+    0.35 * scale,
+    z
+  );
+
+  rock.rotation.set(
+    Math.random(),
+    Math.random() * Math.PI,
+    Math.random()
+  );
+
+  rock.scale.set(
+    1 + Math.random() * 0.5,
+    0.6 + Math.random() * 0.4,
+    0.8 + Math.random() * 0.5
+  );
+
+  rock.castShadow = true;
+  rock.receiveShadow = true;
+
+  scene.add(rock);
+}
+
+// توزيع الأنقاض على جانبي الممر
+
+for (let i = 0; i < 45; i++) {
+
+  const side = Math.random() < 0.5 ? -1 : 1;
+
+  const x = side * (4 + Math.random() * 11);
+  const z = -22 + Math.random() * 40;
+
+  createRubble(
+    x,
+    z,
+    0.5 + Math.random() * 1.2
+  );
+
+}
+
+// إنشاء عمود مكسور
+
+function createBrokenColumn(x, z, height, tilt) {
+
+  const column = new THREE.Group();
+
+  const material = stoneMaterials[1];
+
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      0.8,
+      0.95,
+      height,
+      8
+    ),
+    material
+  );
+
+  base.position.y = height / 2;
+  column.add(base);
+
+  const brokenTop = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      0.7,
+      0.8,
+      0.35,
+      7
+    ),
+    stoneMaterials[2]
+  );
+
+  brokenTop.position.y = height;
+  brokenTop.rotation.z = 0.15;
+  column.add(brokenTop);
+
+  column.position.set(x, 0, z);
+  column.rotation.z = tilt;
+
+  column.traverse(object => {
+
+    if (object.isMesh) {
+      object.castShadow = true;
+      object.receiveShadow = true;
+    }
+
+  });
+
+  scene.add(column);
+}
+
+// الأعمدة المكسورة
+
+createBrokenColumn(-11, -5, 3, 0.15);
+createBrokenColumn(11, -5, 2.5, -0.2);
+createBrokenColumn(-12, 5, 2, 0.3);
+createBrokenColumn(12, 6, 3.5, -0.12);
+createBrokenColumn(-10, -18, 2.5, 0.25);
+createBrokenColumn(10, -18, 3, -0.18);
+
+// أعمدة ساقطة على الأرض
+
+function createFallenColumn(x, z, length, rotation) {
+
+  const fallen = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      0.55,
+      0.65,
+      length,
+      8
+    ),
+    stoneMaterials[0]
+  );
+
+  fallen.position.set(x, 0.55, z);
+  fallen.rotation.z = Math.PI / 2;
+  fallen.rotation.y = rotation;
+
+  fallen.castShadow = true;
+  fallen.receiveShadow = true;
+
+  scene.add(fallen);
+}
+
+createFallenColumn(-13, -12, 5, 0.4);
+createFallenColumn(13, 10, 4, -0.3);
+
+// ============================================
+// المشاعل القديمة
+// ============================================
+
+const torches = [];
+
+function createTorch(x, z) {
+
+  const torch = new THREE.Group();
+
+  // قاعدة المشعل
+
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.35, 0.5, 8),
+    new THREE.MeshStandardMaterial({
+      color: 0x51402d,
+      roughness: 0.9
+    })
+  );
+
+  base.position.y = 0.25;
+  torch.add(base);
+
+  // حامل المشعل
+
+  const handle = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.09, 0.13, 1.7, 8),
+    new THREE.MeshStandardMaterial({
+      color: 0x51301e,
+      roughness: 0.9
+    })
+  );
+
+  handle.position.y = 1.25;
+  torch.add(handle);
+
+  // النار
+
+  const flame = new THREE.Mesh(
+    new THREE.ConeGeometry(0.32, 0.9, 8),
+    new THREE.MeshBasicMaterial({
+      color: 0xff8a18
+    })
+  );
+
+  flame.position.y = 2.5;
+  torch.add(flame);
+
+  // قلب النار
+
+  const innerFlame = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 12, 12),
+    new THREE.MeshBasicMaterial({
+      color: 0xffe89a
+    })
+  );
+
+  innerFlame.position.y = 2.35;
+  torch.add(innerFlame);
+
+  // ضوء المشعل
+
+  const fireLight = new THREE.PointLight(
+    0xff8a32,
+    2.5,
+    13
+  );
+
+  fireLight.position.y = 2.5;
+  torch.add(fireLight);
+
+  torch.position.set(x, 0, z);
+
+  scene.add(torch);
+
+  torches.push({
+    flame,
+    innerFlame,
+    fireLight,
+    offset: Math.random() * 10
+  });
+
+}
+
+// توزيع المشاعل
+
+createTorch(-6, 0);
+createTorch(6, 0);
+createTorch(-7, -12);
+createTorch(7, -12);
+createTorch(-6, -21);
+createTorch(6, -21);
+
+// ============================================
+// البلورات الزرقاء الغامضة
+// ============================================
+
+const crystals = [];
+
+function createCrystal(x, z, scale = 1) {
+
+  const crystal = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.8 * scale, 0),
+    new THREE.MeshStandardMaterial({
+      color: 0x25cfff,
+      emissive: 0x0077ff,
+      emissiveIntensity: 2.5,
+      metalness: 0.4,
+      roughness: 0.2
+    })
+  );
+
+  crystal.position.set(x, 1.1 * scale, z);
+  crystal.rotation.z = Math.random();
+
+  crystal.castShadow = true;
+
+  scene.add(crystal);
+
+  const light = new THREE.PointLight(
+    0x16baff,
+    1.8,
+    7
+  );
+
+  light.position.copy(crystal.position);
+  scene.add(light);
+
+  crystals.push({
+    crystal,
+    light,
+    offset: Math.random() * 10,
+    baseY: crystal.position.y
+  });
+
+}
+
+createCrystal(-5, -7, 1.1);
+createCrystal(5, -7, 1.1);
+createCrystal(-9, -16, 0.8);
+createCrystal(9, -16, 0.8);
+createCrystal(-4, -25, 0.7);
+createCrystal(4, -25, 0.7);
+
+// ============================================
+// تحسين أجواء المعبد
+// ============================================
+
+scene.fog = new THREE.FogExp2(
+  0x081322,
+  0.009
+);
+
+console.log('Temple world loaded successfully');
+
 // =================================
 // النجوم
 // =================================
