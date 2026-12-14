@@ -657,19 +657,21 @@ direction.z += touchY;
 
   // الكاميرا تتبع اللاعب
 
-  const cameraTarget = new THREE.Vector3(
-    player.position.x,
-    player.position.y + 4,
-    player.position.z + 9
-  );
+  
+const cameraTarget = new THREE.Vector3(
+  player.position.x,
+  player.position.y + 4.5,
+  player.position.z + 7
+);
 
-  camera.position.lerp(cameraTarget, 5 * delta);
+camera.position.lerp(cameraTarget, 4 * delta);
 
-  camera.lookAt(
-    player.position.x,
-    player.position.y + 1.2,
-    player.position.z
-  );
+camera.lookAt(
+  player.position.x,
+  player.position.y + 1.5,
+  player.position.z - 2
+);
+
 
   // التفاعل مع البوابة
 
