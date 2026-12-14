@@ -1370,6 +1370,8 @@ crystals.forEach(item => {
 
   portalCore.rotation.z += delta * 0.15;
 
+  futurePortalRing.rotation.z += delta * 0.6;
+futurePortalCore.rotation.z -= delta * 0.2;
   // تحديث اللاعب
 
   updatePlayer(delta);
