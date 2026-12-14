@@ -241,3 +241,93 @@ body {
     display: none !important;
   }
 }
+
+
+/* تحسين عصا التحكم */
+
+#joystick {
+  width: 135px;
+  height: 135px;
+  bottom: 35px;
+  left: 30px;
+
+  border: 2px solid #70eaff66;
+  background: radial-gradient(
+    circle,
+    #193b55cc,
+    #07182a99
+  );
+
+  box-shadow:
+    inset 0 0 20px #00cfff33,
+    0 0 20px #00cfff22;
+}
+
+#joystickStick {
+  width: 58px;
+  height: 58px;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    #b4f5ff,
+    #27bce9 60%,
+    #087da7
+  );
+
+  border: 2px solid #b5f5ff;
+  box-shadow:
+    0 0 15px #00cfff,
+    inset 0 0 10px #ffffff66;
+}
+
+/* تحسين أزرار الحركة */
+
+#actionButtons {
+  bottom: 38px;
+  right: 30px;
+  gap: 18px;
+}
+
+#actionButtons button {
+  width: 75px;
+  height: 75px;
+
+  border: 2px solid #70eaff;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #245879,
+    #07182a
+  );
+
+  box-shadow:
+    0 0 18px #00cfff55,
+    inset 0 0 12px #70eaff22;
+
+  transition: transform 0.12s;
+}
+
+#actionButtons button:active {
+  transform: scale(0.88);
+  box-shadow: 0 0 25px #00cfff;
+}
+
+/* الآيباد */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  #joystick {
+    width: 155px;
+    height: 155px;
+    bottom: 45px;
+    left: 45px;
+  }
+
+  #joystickStick {
+    width: 65px;
+    height: 65px;
+  }
+
+  #actionButtons button {
+    width: 85px;
+    height: 85px;
+  }
+}
