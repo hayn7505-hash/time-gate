@@ -366,6 +366,13 @@ function updatePlayer(delta) {
 
   if (direction.length() > 0) {
 
+    // حركة جسم البطل أثناء المشي
+
+const walk = Math.sin(clock.elapsedTime * 10);
+
+torso.position.y = 1.55 + Math.abs(walk) * 0.06;
+head.position.y = 2.42 + Math.abs(walk) * 0.06;
+    
     direction.normalize();
 
     player.position.addScaledVector(
