@@ -209,8 +209,8 @@ body {
 #mobileControls {
   position: fixed;
   inset: 0;
-  z-index: 20;
-  display: none;
+  z-index: 9999;
+  display: block !important;
   pointer-events: none;
 }
 
@@ -295,3 +295,10 @@ body {
   }
 }
 
+#joystick {
+  display: block !important;
+}
+
+#actionButtons {
+  display: flex !important;
+}
