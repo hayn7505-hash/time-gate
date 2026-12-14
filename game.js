@@ -391,8 +391,12 @@ arms[1].rotation.x = walk;
   } else {
 
     legs.forEach(leg => {
-      leg.rotation.x = 0;
-    });
+  leg.rotation.x = 0;
+});
+
+arms.forEach(arm => {
+  arm.rotation.x = 0;
+});
 
   }
 
