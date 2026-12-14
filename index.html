@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TIME GATE | بوابة الزمن</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- شاشة البداية -->
+
+  <div id="startScreen">
+
+    <div class="start-content">
+
+      <div class="game-logo">
+        TIME GATE
+      </div>
+
+      <h1>بوابة الزمن</h1>
+
+      <p>
+        رحلة عبر الماضي والمستقبل
+      </p>
+
+      <button id="startButton">
+        ابدأ المغامرة
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- عالم اللعبة -->
+
+  <div id="gameContainer"></div>
+
+
+  <!-- معلومات اللاعب -->
+
+  <div id="gameUI">
+
+    <div class="game-title">
+      TIME GATE
+    </div>
+
+    <div id="eraName">
+      العصر القديم
+    </div>
+
+    <div id="mission">
+      اكتشف البوابة الزمنية
+    </div>
+
+  </div>
+
+
+  <!-- تعليمات الحركة -->
+
+  <div id="controls">
+
+    <span>W A S D : الحركة</span>
+    <span>SPACE : القفز</span>
+    <span>E : التفاعل</span>
+
+  </div>
+
+
+  <!-- محرك اللعبة -->
+
+  <script type="module" src="game.js"></script>
+
+</body>
+</html>
