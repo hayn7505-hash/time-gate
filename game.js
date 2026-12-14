@@ -435,13 +435,20 @@ if (!onGround) {
   velocityY -= 20 * delta;
   player.position.y += velocityY * delta;
 
-  if (player.position.y <= 0) {
+  
+if (player.position.y <= 0) {
 
-    player.position.y = 0;
-    velocityY = 0;
-    onGround = true;
+  player.position.y = 0;
+  velocityY = 0;
+  onGround = true;
 
-  }
+  torso.rotation.x = 0;
+
+  arms[0].rotation.x = 0;
+  arms[1].rotation.x = 0;
+
+}
+
 
   // حدود العالم
 
