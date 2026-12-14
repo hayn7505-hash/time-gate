@@ -488,6 +488,9 @@ function updatePlayer(delta) {
   const speed = 7;
   const direction = new THREE.Vector3();
 
+  direction.x += touchX;
+direction.z += touchY;
+  
   if (keys['KeyW'] || keys['ArrowUp']) {
     direction.z -= 1;
   }
