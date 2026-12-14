@@ -905,6 +905,74 @@ const heroLight = new THREE.PointLight(
 heroLight.position.set(0, 2.5, 0.5);
 player.add(heroLight);
 
+
+/* =================================
+   الانتقال بين العصور
+================================= */
+
+let currentEra = 'ancient';
+
+function changeEra() {
+
+  if (currentEra === 'ancient') {
+
+    currentEra = 'future';
+
+    player.position.set(120, 0, 5);
+
+    document.getElementById('eraName').textContent =
+      'عصر المستقبل';
+
+    document.getElementById('mission').textContent =
+      'استكشف العالم المستقبلي';
+
+    scene.background.set(0x020b20);
+
+    scene.fog = new THREE.FogExp2(0x06152c, 0.006);
+
+    ambientLight.intensity = 1.5;
+
+  } else {
+
+    currentEra = 'ancient';
+
+    player.position.set(0, 0, 5);
+
+    document.getElementById('eraName').textContent =
+      'العصر القديم';
+
+    document.getElementById('mission').textContent =
+      'اكتشف أسرار المعبد';
+
+    scene.background.set(0x081322);
+
+    scene.fog = new THREE.FogExp2(0x081322, 0.009);
+
+    ambientLight.intensity = 2;
+
+  }
+
+  // إعادة ضبط حركة اللاعب
+
+  velocityY = 0;
+  onGround = true;
+
+  // نقل الكاميرا مباشرة إلى العالم الجديد
+
+  camera.position.set(
+    player.position.x,
+    player.position.y + 4.5,
+    player.position.z + 7
+  );
+
+  camera.lookAt(
+    player.position.x,
+    player.position.y + 1.5,
+    player.position.z - 2
+  );
+
+}
+
 // =================================
 // التحكم
 // =================================
