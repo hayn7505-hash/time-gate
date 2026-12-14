@@ -410,12 +410,27 @@ arms.forEach(arm => {
 
   // القفز
 
-  if (keys['Space'] && onGround) {
+  
+if (keys['Space'] && onGround) {
 
-    velocityY = 8;
-    onGround = false;
+  velocityY = 9;
+  onGround = false;
 
-  }
+}
+
+// ميل الجسم أثناء القفز والهبوط
+
+if (!onGround) {
+
+  torso.rotation.x = -0.12;
+  arms[0].rotation.x = -0.8;
+  arms[1].rotation.x = -0.8;
+
+} else {
+
+  torso.rotation.x = 0;
+}
+
 
   velocityY -= 20 * delta;
   player.position.y += velocityY * delta;
