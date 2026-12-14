@@ -369,6 +369,9 @@ player.add(heroLight);
 
 const keys = {};
 
+let touchX = 0;
+let touchY = 0;
+
 let playing = false;
 let velocityY = 0;
 let onGround = true;
